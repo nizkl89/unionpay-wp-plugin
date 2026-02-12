@@ -1,0 +1,167 @@
+/**
+ * UnionPay Gateway Admin Styles
+ * 
+ * @package UnionPay_Gateway
+ */
+
+/* Settings page header */
+.woocommerce_page_wc-settings #woocommerce_unionpay_title + td input,
+.woocommerce_page_wc-settings #woocommerce_unionpay_merchant_id + td input {
+    min-width: 300px;
+}
+
+/* Test mode notice */
+.unionpay-test-mode-notice {
+    background: #fff8e5;
+    border-left: 4px solid #ffb900;
+    padding: 12px 15px;
+    margin: 15px 0;
+    font-size: 13px;
+}
+
+.unionpay-test-mode-notice strong {
+    color: #826200;
+}
+
+/* Certificate upload field */
+.unionpay-cert-upload {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.unionpay-cert-upload input[type="file"] {
+    flex: 1;
+}
+
+.unionpay-cert-status {
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.unionpay-cert-status.valid {
+    background: #d4edda;
+    color: #155724;
+}
+
+.unionpay-cert-status.invalid {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.unionpay-cert-status.not-configured {
+    background: #e2e3e5;
+    color: #383d41;
+}
+
+/* Settings section descriptions */
+.woocommerce_page_wc-settings .form-table th {
+    padding-right: 15px;
+}
+
+.woocommerce_page_wc-settings .form-table td p.description {
+    margin-top: 5px;
+    color: #666;
+}
+
+/* UnionPay logo in checkout */
+.payment_method_unionpay img {
+    max-height: 28px;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+/* Order meta box styles */
+#unionpay-transaction-data {
+    margin-top: 10px;
+}
+
+#unionpay-transaction-data .unionpay-meta-row {
+    display: flex;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+#unionpay-transaction-data .unionpay-meta-row:last-child {
+    border-bottom: none;
+}
+
+#unionpay-transaction-data .unionpay-meta-label {
+    width: 140px;
+    font-weight: 500;
+    color: #23282d;
+}
+
+#unionpay-transaction-data .unionpay-meta-value {
+    flex: 1;
+    color: #50575e;
+    word-break: break-all;
+}
+
+/* Response status badges */
+.unionpay-status-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.unionpay-status-badge.success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.unionpay-status-badge.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.unionpay-status-badge.failed {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Debug log table */
+.unionpay-debug-log {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 12px;
+}
+
+.unionpay-debug-log th,
+.unionpay-debug-log td {
+    padding: 8px 10px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+.unionpay-debug-log th {
+    background: #f1f1f1;
+    font-weight: 600;
+}
+
+.unionpay-debug-log tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 782px) {
+    .unionpay-cert-upload {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    #unionpay-transaction-data .unionpay-meta-row {
+        flex-direction: column;
+    }
+    
+    #unionpay-transaction-data .unionpay-meta-label {
+        width: 100%;
+        margin-bottom: 3px;
+    }
+}
