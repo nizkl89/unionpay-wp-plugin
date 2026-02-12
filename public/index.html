@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UnionPay Test - 银联支付测试</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      color: white;
+      padding: 30px 0;
+    }
+    
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+    
+    header p {
+      opacity: 0.9;
+      font-size: 1.1em;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    
+    .card h2 {
+      color: #1e3a8a;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+    
+    .config-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    
+    .config-item {
+      background: #f3f4f6;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    
+    .config-item label {
+      display: block;
+      font-size: 0.85em;
+      color: #6b7280;
+      margin-bottom: 5px;
+    }
+    
+    .config-item span {
+      font-weight: 600;
+      color: #1f2937;
+      word-break: break-all;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 1em;
+      transition: border-color 0.2s;
+    }
+    
+    .form-group input:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+    
+    .form-group input::placeholder {
+      color: #9ca3af;
+    }
+    
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+    
+    .btn-secondary {
+      background: #6b7280;
+      color: white;
+    }
+    
+    .btn-secondary:hover {
+      background: #4b5563;
+    }
+    
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .env-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8em;
+      font-weight: 600;
+      margin-left: 10px;
+    }
+    
+    .env-badge.test {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    
+    .env-badge.production {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    
+    .test-card-reference {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 20px;
+      font-size: 0.9em;
+    }
+    
+    .test-card-reference h4 {
+      color: #166534;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .test-card-reference .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+    }
+    
+    .test-card-reference .info-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 8px;
+      background: #dcfce7;
+      border-radius: 4px;
+    }
+    
+    .test-card-reference .info-item span:first-child {
+      color: #166534;
+      font-weight: 500;
+    }
+    
+    .test-card-reference code {
+      background: #bbf7d0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.95em;
+    }
+    
+    .prod-warning {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 20px;
+      color: #991b1b;
+    }
+    
+    .prod-warning strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    #result, #queryResult {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 8px;
+      display: none;
+    }
+    
+    #result.success, #queryResult.success {
+      display: block;
+      background: #d1fae5;
+      border: 1px solid #10b981;
+      color: #065f46;
+    }
+    
+    #result.error, #queryResult.error {
+      display: block;
+      background: #fee2e2;
+      border: 1px solid #ef4444;
+      color: #991b1b;
+    }
+    
+    .transactions {
+      margin-top: 20px;
+    }
+    
+    .transactions table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .transactions th, .transactions td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    
+    .transactions th {
+      background: #f9fafb;
+      font-weight: 600;
+      color: #374151;
+    }
+    
+    .status-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: 500;
+    }
+    
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    
+    .status-success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+    
+    .status-failed {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      border-top-color: transparent;
+      animation: spin 1s linear infinite;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    footer {
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+      padding: 30px 0;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      
+      .test-card-reference .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>UnionPay Gateway</h1>
+      <p>银联网关支付测试平台</p>
+    </header>
+    
+    <!-- Config Info -->
+    <div class="card">
+      <h2>Configuration 配置信息</h2>
+      <div class="config-info" id="configInfo">
+        <div class="config-item">
+          <label>Environment 环境</label>
+          <span id="cfgEnv">Loading...</span>
+        </div>
+        <div class="config-item">
+          <label>Merchant ID 商户号</label>
+          <span id="cfgMerId">Loading...</span>
+        </div>
+        <div class="config-item">
+          <label>Front URL 前台回调</label>
+          <span id="cfgFrontUrl">Loading...</span>
+        </div>
+        <div class="config-item">
+          <label>Back URL 后台回调</label>
+          <span id="cfgBackUrl">Loading...</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Payment Form -->
+    <div class="card">
+      <h2>
+        Create Payment 创建支付
+        <span class="env-badge" id="envBadge">Loading...</span>
+      </h2>
+      
+      <form id="payForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="amount">Amount (CNY) 金额 *</label>
+            <input type="number" id="amount" step="0.01" min="0.01" value="0.01" required>
+          </div>
+          <div class="form-group">
+            <label for="orderId">Order ID 订单号 (optional)</label>
+            <input type="text" id="orderId" placeholder="Auto-generated if empty">
+          </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" id="payBtn">
+          Pay Now 立即支付
+        </button>
+      </form>
+      
+      <!-- Test Card Reference (only shown in test mode) -->
+      <div class="test-card-reference" id="testCardReference">
+        <h4>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          Test Card Reference 测试卡参考 (招商银行借记卡)
+        </h4>
+        <p style="margin-bottom: 10px; color: #166534;">Enter these details on the UnionPay payment page:</p>
+        <div class="info-grid">
+          <div class="info-item"><span>Card 卡号</span> <code>6226090000000048</code></div>
+          <div class="info-item"><span>Phone 手机</span> <code>18100000000</code></div>
+          <div class="info-item"><span>Name 姓名</span> <code>张三</code></div>
+          <div class="info-item"><span>ID 证件号</span> <code>510265790128303</code></div>
+          <div class="info-item"><span>Password 密码</span> <code>111101</code></div>
+          <div class="info-item"><span>SMS 验证码</span> <code>111111</code></div>
+        </div>
+      </div>
+      
+      <!-- Production Warning (only shown in production mode) -->
+      <div class="prod-warning" id="prodWarning" style="display: none;">
+        <strong>Production Mode 生产环境</strong>
+        This is a REAL payment. Your card will be charged. 这是真实支付，您的银行卡将被扣款。
+      </div>
+      
+      <div id="result"></div>
+    </div>
+    
+    <!-- Query Form -->
+    <div class="card">
+      <h2>Query Transaction 查询交易</h2>
+      <form id="queryForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="queryOrderId">Order ID 订单号</label>
+            <input type="text" id="queryOrderId" required>
+          </div>
+          <div class="form-group">
+            <label for="queryTxnTime">Transaction Time 交易时间</label>
+            <input type="text" id="queryTxnTime" placeholder="YYYYMMDDHHmmss" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-secondary" id="queryBtn">
+          Query 查询
+        </button>
+      </form>
+      <div id="queryResult"></div>
+    </div>
+    
+    <!-- Transactions -->
+    <div class="card">
+      <h2>Recent Transactions 最近交易</h2>
+      <div class="transactions">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Time</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="txnList">
+            <tr>
+              <td colspan="5" style="text-align: center; color: #9ca3af;">No transactions yet</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <button type="button" class="btn btn-secondary" onclick="loadTransactions()" style="margin-top: 15px;">
+        Refresh 刷新
+      </button>
+    </div>
+    
+    <footer>
+      <p>UnionPay Node.js SDK - Gateway Payment</p>
+    </footer>
+  </div>
+  
+  <!-- Hidden form for payment redirect -->
+  <div id="paymentFormContainer" style="display: none;"></div>
+  
+  <script>
+    let currentEnv = 'test';
+    
+    // Load config on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadConfig();
+      loadTransactions();
+    });
+    
+    async function loadConfig() {
+      try {
+        const res = await fetch('/api/config');
+        const data = await res.json();
+        if (data.success) {
+          currentEnv = data.data.environment;
+          
+          document.getElementById('cfgEnv').textContent = data.data.environment;
+          document.getElementById('cfgMerId').textContent = data.data.merId;
+          document.getElementById('cfgFrontUrl').textContent = data.data.frontUrl;
+          document.getElementById('cfgBackUrl').textContent = data.data.backUrl;
+          
+          // Update UI based on environment
+          const isProduction = data.data.environment === 'production';
+          const envBadge = document.getElementById('envBadge');
+          const testCardRef = document.getElementById('testCardReference');
+          const prodWarning = document.getElementById('prodWarning');
+          
+          if (isProduction) {
+            envBadge.textContent = 'PRODUCTION 生产';
+            envBadge.className = 'env-badge production';
+            testCardRef.style.display = 'none';
+            prodWarning.style.display = 'block';
+          } else {
+            envBadge.textContent = 'TEST 测试';
+            envBadge.className = 'env-badge test';
+            testCardRef.style.display = 'block';
+            prodWarning.style.display = 'none';
+          }
+        }
+      } catch (e) {
+        console.error('Failed to load config:', e);
+      }
+    }
+    
+    async function loadTransactions() {
+      try {
+        const res = await fetch('/api/transactions');
+        const data = await res.json();
+        const tbody = document.getElementById('txnList');
+        
+        if (!data.success || data.data.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #9ca3af;">No transactions yet</td></tr>';
+          return;
+        }
+        
+        tbody.innerHTML = data.data.map(txn => `
+          <tr>
+            <td><code style="font-size: 0.85em;">${txn.orderId}</code></td>
+            <td>${txn.amount}</td>
+            <td><span class="status-badge status-${txn.status}">${txn.status}</span></td>
+            <td>${new Date(txn.createdAt).toLocaleString()}</td>
+            <td>
+              ${txn.txnTime ? `
+              <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85em;" 
+                      onclick="queryTransaction('${txn.orderId}', '${txn.txnTime}')">
+                Query
+              </button>
+              ` : '<span style="color: #9ca3af;">-</span>'}
+            </td>
+          </tr>
+        `).join('');
+      } catch (e) {
+        console.error('Failed to load transactions:', e);
+      }
+    }
+    
+    function queryTransaction(orderId, txnTime) {
+      document.getElementById('queryOrderId').value = orderId;
+      document.getElementById('queryTxnTime').value = txnTime;
+      document.getElementById('queryForm').scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    // Payment form submission
+    document.getElementById('payForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const btn = document.getElementById('payBtn');
+      const result = document.getElementById('result');
+      
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading"></span>Processing...';
+      result.style.display = 'none';
+      
+      try {
+        const payload = {
+          amount: document.getElementById('amount').value,
+          orderId: document.getElementById('orderId').value || undefined,
+        };
+        
+        const res = await fetch('/api/pay', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        
+        const data = await res.json();
+        
+        if (data.success) {
+          result.className = 'success';
+          result.innerHTML = `
+            <strong>Payment request created!</strong>
+            <table style="margin-top: 10px; width: 100%;">
+              <tr><td style="padding: 3px 10px 3px 0;"><strong>Order ID:</strong></td><td><code>${data.data.orderId}</code></td></tr>
+              <tr><td style="padding: 3px 10px 3px 0;"><strong>Txn Time:</strong></td><td><code>${data.data.txnTime}</code></td></tr>
+              <tr><td style="padding: 3px 10px 3px 0;"><strong>Environment:</strong></td><td>${data.data.environment}</td></tr>
+              <tr><td style="padding: 3px 10px 3px 0;"><strong>Merchant ID:</strong></td><td><code>${data.data.merId}</code></td></tr>
+            </table>
+            <p style="margin-top: 10px; color: #059669;">Redirecting to UnionPay payment page...</p>
+          `;
+          result.style.display = 'block';
+          
+          // Load transactions
+          loadTransactions();
+          
+          // Inject and submit the payment form
+          const container = document.getElementById('paymentFormContainer');
+          container.innerHTML = data.data.html;
+          
+          // Find the form and submit it after a short delay
+          setTimeout(() => {
+            const form = container.querySelector('form');
+            if (form) {
+              form.submit();
+            }
+          }, 1000);
+          
+        } else {
+          result.className = 'error';
+          result.innerHTML = `
+            <strong>Error:</strong> ${data.error}<br>
+            ${data.errorCode ? `<strong>Error Code:</strong> ${data.errorCode}<br>` : ''}
+            ${data.errorType ? `<strong>Error Type:</strong> ${data.errorType}` : ''}
+          `;
+          result.style.display = 'block';
+        }
+      } catch (e) {
+        result.className = 'error';
+        result.innerHTML = `<strong>Network Error:</strong> ${e.message}`;
+        result.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = 'Pay Now 立即支付';
+      }
+    });
+    
+    // Query form submission
+    document.getElementById('queryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const btn = document.getElementById('queryBtn');
+      const result = document.getElementById('queryResult');
+      
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loading"></span>Querying...';
+      
+      try {
+        const res = await fetch('/api/query', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            orderId: document.getElementById('queryOrderId').value,
+            txnTime: document.getElementById('queryTxnTime').value,
+          }),
+        });
+        
+        const data = await res.json();
+        
+        if (data.success) {
+          const d = data.data;
+          const isSuccess = d.respCode === '00' || d.origRespCode === '00';
+          const isPending = ['03', '04', '05'].includes(d.respCode);
+          
+          result.className = isSuccess ? 'success' : (isPending ? 'success' : 'error');
+          result.innerHTML = `
+            <strong>Query Result:</strong>
+            <span style="float: right; font-size: 0.85em; color: #6b7280;">
+              Request ID: ${d.requestId || 'N/A'} | Duration: ${d.duration || 'N/A'}ms
+            </span>
+            <table style="margin-top: 10px; width: 100%;">
+              <tr>
+                <td style="padding: 5px 10px 5px 0; width: 180px;"><strong>Response Code:</strong></td>
+                <td>
+                  <span style="font-family: monospace; background: ${isSuccess ? '#d1fae5' : (isPending ? '#fef3c7' : '#fee2e2')}; padding: 2px 8px; border-radius: 4px;">
+                    ${d.respCode || 'N/A'}
+                  </span>
+                  <span style="color: #6b7280; margin-left: 8px;">${d.respCodeCategory || ''}</span>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding: 5px 10px 5px 0;"><strong>Description (EN):</strong></td>
+                <td>${d.respCodeDescEn || d.respMsg || 'N/A'}</td>
+              </tr>
+              <tr>
+                <td style="padding: 5px 10px 5px 0;"><strong>Description (ZH):</strong></td>
+                <td>${d.respCodeDescZh || 'N/A'}</td>
+              </tr>
+              <tr>
+                <td style="padding: 5px 10px 5px 0;"><strong>Response Message:</strong></td>
+                <td>${d.respMsg || 'N/A'}</td>
+              </tr>
+              <tr><td colspan="2"><hr style="border: none; border-top: 1px solid #e5e7eb; margin: 10px 0;"></td></tr>
+              <tr>
+                <td style="padding: 5px 10px 5px 0;"><strong>Order ID:</strong></td>
+                <td><code>${d.orderId || 'N/A'}</code></td>
+              </tr>
+              <tr>
+                <td style="padding: 5px 10px 5px 0;"><strong>Query ID:</strong></td>
+                <td><code>${d.queryId || 'N/A'}</code></td>
+              </tr>
+              <tr>
+                <td style="padding: 5px 10px 5px 0;"><strong>Txn Amount:</strong></td>
+                <td>${d.txnAmt ? '¥' + (parseInt(d.txnAmt) / 100).toFixed(2) : 'N/A'}</td>
+              </tr>
+              ${d.origRespCode ? `
+              <tr><td colspan="2"><hr style="border: none; border-top: 1px solid #e5e7eb; margin: 10px 0;"></td></tr>
+              <tr>
+                <td style="padding: 5px 10px 5px 0;"><strong>Orig Response Code:</strong></td>
+                <td>
+                  <span style="font-family: monospace; background: ${d.origRespCode === '00' ? '#d1fae5' : '#fee2e2'}; padding: 2px 8px; border-radius: 4px;">
+                    ${d.origRespCode}
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding: 5px 10px 5px 0;"><strong>Orig Description:</strong></td>
+                <td>${d.origRespCodeDesc || d.origRespMsg || 'N/A'}</td>
+              </tr>
+              ` : ''}
+              <tr><td colspan="2"><hr style="border: none; border-top: 1px solid #e5e7eb; margin: 10px 0;"></td></tr>
+              <tr>
+                <td style="padding: 5px 10px 5px 0;"><strong>Signature Verified:</strong></td>
+                <td>
+                  <span style="color: ${d.verified ? '#10b981' : '#ef4444'};">
+                    ${d.verified ? 'Valid' : 'Invalid'}
+                  </span>
+                </td>
+              </tr>
+            </table>
+          `;
+          result.style.display = 'block';
+        } else {
+          result.className = 'error';
+          result.innerHTML = `
+            <strong>Error:</strong> ${data.error}<br>
+            ${data.errorCode ? `<strong>Error Code:</strong> ${data.errorCode}<br>` : ''}
+            ${data.errorType ? `<strong>Error Type:</strong> ${data.errorType}` : ''}
+          `;
+          result.style.display = 'block';
+        }
+      } catch (e) {
+        result.className = 'error';
+        result.innerHTML = `<strong>Network Error:</strong> ${e.message}`;
+        result.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = 'Query 查询';
+      }
+    });
+  </script>
+</body>
+</html>

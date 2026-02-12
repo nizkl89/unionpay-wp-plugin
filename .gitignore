@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment files (contain secrets)
+.env
+.env.local
+.env.*.local
+
+# Generated files
+payment.html
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Certificates (keep .example but ignore actual certs with secrets)
+# Note: We keep test certs in repo, but you should not commit production certs
+# certs/*.pfx  # Uncomment if you want to ignore all PFX files
+
+# Build output
+dist/
+build/
