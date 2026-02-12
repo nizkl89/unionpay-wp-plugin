@@ -31,3 +31,6 @@ Thumbs.db
 # Build output
 dist/
 build/
+
+#cert 
+globaltimepiece_cert.pfx
