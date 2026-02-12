@@ -128,7 +128,14 @@ class UnionPay_Constants {
      * Currency codes (货币代码)
      */
     const CURRENCY_CODE = array(
-        'CNY' => '156', // 人民币
+        'HKD' => '344', // 港币 (Hong Kong Dollar)
+        'CNY' => '156', // 人民币 (Chinese Yuan)
+        'USD' => '840', // 美元 (US Dollar)
+        'EUR' => '978', // 欧元 (Euro)
+        'GBP' => '826', // 英镑 (British Pound)
+        'JPY' => '392', // 日元 (Japanese Yen)
+        'SGD' => '702', // 新加坡元 (Singapore Dollar)
+        'AUD' => '036', // 澳元 (Australian Dollar)
     );
 
     /**

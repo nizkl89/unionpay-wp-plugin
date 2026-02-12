@@ -362,7 +362,7 @@
       <form id="payForm">
         <div class="form-row">
           <div class="form-group">
-            <label for="amount">Amount (CNY) 金额 *</label>
+            <label for="amount">Amount (HKD) 金额 *</label>
             <input type="number" id="amount" step="0.01" min="0.01" value="0.01" required>
           </div>
           <div class="form-group">
@@ -682,7 +682,7 @@
               </tr>
               <tr>
                 <td style="padding: 5px 10px 5px 0;"><strong>Txn Amount:</strong></td>
-                <td>${d.txnAmt ? '¥' + (parseInt(d.txnAmt) / 100).toFixed(2) : 'N/A'}</td>
+                <td>${d.txnAmt ? 'HK$' + (parseInt(d.txnAmt) / 100).toFixed(2) : 'N/A'}</td>
               </tr>
               ${d.origRespCode ? `
               <tr><td colspan="2"><hr style="border: none; border-top: 1px solid #e5e7eb; margin: 10px 0;"></td></tr>

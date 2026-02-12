@@ -307,7 +307,7 @@ class UnionPay_SDK {
             'signMethod'   => '01', // RSA-SHA256
             'merId'        => $this->get_merchant_id(),
             'accessType'   => '0', // Merchant direct
-            'currencyCode' => '156', // CNY
+            'currencyCode' => '344', // HKD (Hong Kong Dollar)
             'txnTime'      => $this->get_txn_time(),
         );
 
